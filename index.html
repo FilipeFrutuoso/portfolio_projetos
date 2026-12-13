@@ -1,213 +1,428 @@
-<!DOCTYPE HTML>
-<!--
-	Editorial by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-	<title>Portfólio de Dados, Automação e IA | Filipe Frutuoso</title>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="assets/css/main.css?v=a2f85059" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filipe Frutuoso · Dados, Automação e IA</title>
+<meta name="description" content="Portfólio de Filipe Augusto Frutuoso: engenharia de dados, automação de processos, desenvolvimento fullstack e IA aplicados a operações de tecnologia.">
+<meta name="theme-color" content="#0B1019">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Filipe Frutuoso · Dados, Automação e IA">
+<meta property="og:description" content="Engenharia de dados, automação e IA aplicados a operações de tecnologia.">
+<meta property="og:image" content="https://filipefrutuoso.github.io/portfolio_projetos/images/projects/portal-gmud.webp">
+<meta property="og:url" content="https://filipefrutuoso.github.io/portfolio_projetos/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230B1019'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial' font-weight='700' font-size='20' fill='%23F5F7FA'%3EFF%3C/text%3E%3Crect x='34' y='34' width='6' height='6' rx='1' fill='%2322D3EE'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--obs:#0B1019;--navy:#151F30;--navy2:#1E2A40;--blue:#2563EB;--blue7:#1D4ED8;--cyan:#22D3EE;--ice:#F5F7FA;--ink:#0B1019;--ink2:#475467;--line:#E3E8EF;--soft:#EAF0FD;--r:18px;--pad:max(5vw,20px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Geist,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;margin:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.in{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+.m{color:var(--ink2)}
+.blue{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:#c9d3e0;transform:translateY(-1px)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 24px -8px rgba(37,99,235,.6)}
+.btn.p:hover{background:var(--blue7)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.brand b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--obs);color:#fff;font-size:13px;position:relative}
+.brand b:after{content:"";position:absolute;right:5px;bottom:5px;width:5px;height:5px;border-radius:1px;background:var(--cyan)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{text-decoration:none;font-size:15px;color:var(--ink2);font-weight:500}
+.nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px;color:#fff}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;place-items:center}
+.menu span,.menu span:before,.menu span:after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.menu span:before,.menu span:after{content:"";position:absolute;left:0}
+.menu span:before{top:-6px}.menu span:after{top:6px}
+.top.open .menu span{background:transparent}
+.top.open .menu span:before{transform:translateY(6px) rotate(45deg)}
+.top.open .menu span:after{transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{padding:72px 0 64px;background:radial-gradient(900px 420px at 85% 10%,var(--soft),transparent 70%)}
+.hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--blue);background:var(--soft);padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:700}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);margin:22px 0 30px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.photo{position:relative;max-width:360px;justify-self:end;width:100%}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:24px;box-shadow:0 30px 60px -30px rgba(11,16,25,.45)}
+.photo .badge{position:absolute;left:-18px;bottom:24px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 12px 30px -14px rgba(11,16,25,.35);display:flex;align-items:center;gap:8px}
+.photo .badge i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #dcfce7}
+
+/* stats */
+.stats{border-block:1px solid var(--line);background:var(--ice)}
+.stats .in{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat strong{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em}
+.stat span{font-size:14px;color:var(--ink2)}
+
+/* sections */
+section.s{padding:88px 0}
+.head{max-width:680px;margin-bottom:44px}
+.head h2{font-size:clamp(30px,3.6vw,44px);margin-top:10px}
+.head p{margin-top:14px;color:var(--ink2);font-size:17px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.about p+p{margin-top:16px}
+.about .m{font-size:17px}
+.edu{border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.edu h3{font-size:17px;margin-bottom:14px}
+.edu ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.edu li{display:grid;gap:2px}
+.edu li b{font-weight:600}
+.edu li span{font-size:14px;color:var(--ink2)}
+
+/* skills */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#c9d3e0;box-shadow:0 14px 34px -22px rgba(11,16,25,.35)}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin-bottom:16px}
+.ic svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:18px;margin-bottom:12px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.card li{padding-left:16px;position:relative}
+.card li:before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:2px;background:var(--cyan)}
+
+/* timeline */
+.alt{background:var(--ice)}
+.tl{position:relative;display:grid;gap:22px;padding-left:28px}
+.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.job:before{content:"";position:absolute;left:-28px;top:30px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.job.now:before{background:var(--blue);box-shadow:0 0 0 5px var(--soft)}
+.job .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:4px}
+.job h3{font-size:20px}
+.job .when{font-family:"Geist Mono",monospace;font-size:13px;color:var(--ink2);white-space:nowrap}
+.job .role{font-weight:600;color:var(--blue);font-size:15px;margin-bottom:14px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--ink2)}
+.job li::marker{color:var(--blue)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pj{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pj:hover{transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(11,16,25,.45)}
+.pj img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--navy)}
+.pj .b{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pj h3{font-size:20px}
+.pj p{color:var(--ink2);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;font-weight:500;color:var(--navy2);background:var(--ice);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+.pj.wide{grid-column:1/-1;flex-direction:row}
+.pj.wide img{width:56%;aspect-ratio:16/9;flex:none}
+.pj.wide .b{justify-content:center}
+.pj.wide .chips{margin-top:8px}
+
+/* ffhub */
+.ff{background:var(--obs);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+.ff:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 65%)}
+.ff .mono{color:var(--cyan)}
+.ff h2{font-size:clamp(26px,3.2vw,38px);margin:10px 0 14px}
+.ff p{color:#b8c2d3;font-size:17px}
+.ff .cta{justify-content:flex-end;position:relative;z-index:1}
+.ff .btn{background:#fff;color:var(--ink);border-color:#fff}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ct{display:flex;flex-direction:column;gap:6px;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:border-color .2s,box-shadow .2s}
+.ct:hover{border-color:var(--blue);box-shadow:0 14px 34px -24px rgba(37,99,235,.6)}
+.ct small{font-size:14px;color:var(--ink2)}
+.ct strong{font-size:17px;word-break:break-word}
+.ct em{font-style:normal;font-size:14px;color:var(--blue);font-weight:600;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--ink2)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--ink2)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* tablet */
+@media (max-width:980px){
+  .hero .in{grid-template-columns:1fr 340px;gap:36px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .stats .in{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .pj.wide{flex-direction:column}
+  .pj.wide img{width:100%;aspect-ratio:16/9}
+  .contact{grid-template-columns:1fr 1fr}
+}
+/* mobile */
+@media (max-width:760px){
+  .menu{display:grid}
+  .nav{position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 18px;display:none;box-shadow:0 18px 30px -20px rgba(11,16,25,.3)}
+  .top.open .nav{display:flex}
+  .nav a{padding:14px 2px;border-bottom:1px solid var(--line);font-size:16px}
+  .nav .btn{margin-top:14px;min-height:48px;border-bottom:0}
+  .hero{padding:40px 0 48px}
+  .hero .in{grid-template-columns:1fr;gap:32px}
+  .photo{justify-self:start;max-width:200px;order:-1}
+  .photo img{aspect-ratio:1;border-radius:20px}
+  .photo .badge{left:calc(100% - 24px);right:auto;bottom:16px;white-space:nowrap}
+  .cta .btn{flex:1 1 auto}
+  section.s{padding:64px 0}
+  .head{margin-bottom:30px}
+  .about{grid-template-columns:1fr;gap:28px}
+  .grid4,.proj,.contact{grid-template-columns:1fr}
+  .stat strong{font-size:26px}
+  .stat{padding:20px 14px}
+  .stat:nth-child(odd){padding-left:0}
+  .job{padding:20px}
+  .job .when{white-space:normal}
+  .tl{padding-left:22px}
+  .tl:before{left:5px}
+  .job:before{left:-22px;width:14px;height:14px}
+  .ff{grid-template-columns:1fr}
+  .ff .cta{justify-content:stretch}
+}
+</style>
 </head>
+<body>
 
-<body class="is-preload">
+<header class="top" id="top">
+  <div class="in">
+    <a class="brand" href="#inicio"><b>FF</b>Filipe Frutuoso</a>
+    <button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#competencias">Competências</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#projetos">Projetos</a>
+      <a class="btn p" href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
 
-	<!-- Wrapper -->
-	<div id="wrapper">
+<main>
+<section class="hero" id="inicio">
+  <div class="in">
+    <div>
+      <span class="tag"><i></i>Dados · Automação · IA</span>
+      <h1>Dados, automação e IA aplicados a <span class="blue">operações de tecnologia.</span></h1>
+      <p class="lead">Sou Consultor de Tecnologia e Tech Lead em uma grande operadora de telecom. Uno engenharia de dados, desenvolvimento fullstack, automação e inteligência artificial para transformar necessidades operacionais em soluções escaláveis e mensuráveis.</p>
+      <div class="cta">
+        <a class="btn p" href="#projetos">Ver projetos →</a>
+        <a class="btn" href="https://www.linkedin.com/in/filipe-augusto-frutuoso/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="images/Perfil2.jpg" alt="Foto de Filipe Augusto Frutuoso" width="800" height="960" fetchpriority="high">
+      <span class="badge"><i></i>Fundador da FFHub</span>
+    </div>
+  </div>
+</section>
 
-		<!-- Main -->
-		<div id="main">
-			<div class="inner">
+<div class="stats" aria-label="Destaques">
+  <div class="in">
+    <div class="stat"><strong>2022</strong><span>atuando em telecom</span></div>
+    <div class="stat"><strong>+5 h</strong><span>economizadas por execução de informe</span></div>
+    <div class="stat"><strong>5</strong><span>projetos em destaque</span></div>
+    <div class="stat"><strong>4</strong><span>profissionais com mentoria técnica</span></div>
+  </div>
+</div>
 
-				<!-- Header -->
-				<header id="header">
-					<a href="index.html" class="logo">Portfólio de <strong>Dados, Automação e IA</strong></a>
-					<ul class="icons">
-						<li><a href="https://www.linkedin.com/in/filipe-augusto-frutuoso/"
-								class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-						<!--<li><a href="https://www.facebook.com/filipe.frutuoso/" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>-->
-						<li><a href="https://www.instagram.com/lipefrutuoso/" class="icon brands fa-instagram"><span
-									class="label">Instagram</span></a></li>
-					</ul>
-				</header>
+<section class="s" id="sobre">
+  <div class="in">
+    <div class="head">
+      <span class="mono">Sobre mim</span>
+      <h2>Filipe Augusto Frutuoso</h2>
+    </div>
+    <div class="about">
+      <div>
+        <p class="m">Profissional de tecnologia desde 2022 em uma grande operadora de telecom, com formação em Redes de Computadores e MBA em Data Science &amp; Analytics pela USP/ESALQ.</p>
+        <p class="m">Atuo como Consultor de Tecnologia e Tech Lead. Conecto dados, automação, desenvolvimento web e IA para resolver problemas operacionais com impacto mensurável no negócio, servindo de ponte entre as áreas técnicas e de negócio.</p>
+      </div>
+      <div class="edu">
+        <h3>Formação</h3>
+        <ul>
+          <li><b>MBA em Data Science &amp; Analytics</b><span>USP/ESALQ</span></li>
+          <li><b>Redes de Computadores</b><span>Graduação</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-				<!-- Banner -->
-				<section id="banner">
-					<div class="content">
-						<header>
-							<h1>Dados, automação e IA aplicados<br /> a operações de tecnologia.</h1>
-						</header>
-						<p>Sou Consultor de Tecnologia na Vivo, com atuação em engenharia de dados, desenvolvimento fullstack, automação de processos e inteligência artificial. Neste portfólio, apresento experiências e projetos que transformam necessidades operacionais em soluções escaláveis e mensuráveis.</p>
-					</div>
-					<span class="image object">
-						<img src="images/Perfil2.jpg" alt="Filipe Augusto Frutuoso" />
-					</span>
-				</section>
-				<!-- Content -->
-				<section>
-					<header class="main">
-						<h1>Sobre Mim</h1>
-					</header>
+<section class="s alt" id="competencias">
+  <div class="in">
+    <div class="head">
+      <span class="mono">Competências</span>
+      <h2>Do dado bruto à solução em produção.</h2>
+    </div>
+    <div class="grid4">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h3>Engenharia de dados</h3>
+        <ul><li>Python, SQL e R</li><li>SQL Server, Oracle e MySQL</li><li>ETL, SSIS, Pentaho e Data Warehouse</li><li>Pipelines, logs e qualidade operacional</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Dados e indicadores</h3>
+        <ul><li>Power BI, DAX e visualização</li><li>KPIs de vendas, churn, capilaridade e operação</li><li>Modelagem e análises para o negócio</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/><path d="M14 4l-4 16"/></svg></div>
+        <h3>Desenvolvimento e automação</h3>
+        <ul><li>Vue.js, JavaScript, HTML e CSS</li><li>Flask, Node.js e APIs REST</li><li>Git, Windows Server e agendamentos</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <h3>IA e liderança técnica</h3>
+        <ul><li>LLMs, IA generativa e integrações</li><li>Arquitetura, mentoria e resolução de problemas</li><li>Comunicação entre técnico e negócio</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
 
-					<!-- Sobre Mim -->
-				<section>
-					<header class="main">
-						<h1>Sobre mim</h1>
-					</header>
-					<h2 id="content">Filipe Augusto Frutuoso</h2>
-					<p>Profissional de tecnologia na Vivo desde 2022, com formação em Redes de Computadores e MBA em Data Science &amp; Analytics pela USP/ESALQ.</p>
-					<p>Atuo como Consultor de Tecnologia e Tech Lead. Conecto dados, automação, desenvolvimento web e IA para resolver problemas operacionais com impacto mensurável no negócio.</p>
-				</section>
-				<!-- Section -->
-				<section>
-					<header class="major">
-						<h1>Competências</h1>
-					</header>
-					<div class="features">
-						<article>
-							<span class="icon solid fa-database"></span>
-							<div class="content">
-								<h3>Engenharia de dados</h3>
-								<ul>
-									<li>Python, SQL e R</li>
-									<li>SQL Server, Oracle e MySQL</li>
-									<li>ETL, SSIS, Pentaho e Data Warehouse</li>
-									<li>Pipelines, logs e qualidade operacional</li>
-								</ul>
-							</div>
-						</article>
-						<article>
-							<span class="icon solid fa-chart-bar"></span>
-							<div class="content">
-								<h3>Dados e indicadores</h3>
-								<ul>
-									<li>Power BI, DAX e visualização de dados</li>
-									<li>KPIs de vendas, churn, capilaridade e operação</li>
-									<li>Modelagem de dados e análises para negócio</li>
-								</ul>
-							</div>
-						</article>
-						<article>
-							<span class="icon solid fa-code"></span>
-							<div class="content">
-								<h3>Desenvolvimento e automação</h3>
-								<ul>
-									<li>Vue.js, JavaScript, HTML e CSS</li>
-									<li>Flask, Node.js e APIs REST</li>
-									<li>Git, Windows Server e agendamentos</li>
-								</ul>
-							</div>
-						</article>
-						<article>
-							<span class="icon solid fa-brain"></span>
-							<div class="content">
-								<h3>IA e liderança técnica</h3>
-								<ul>
-									<li>LLMs, IA generativa e integrações</li>
-									<li>Arquitetura, mentoria e resolução de problemas</li>
-									<li>Comunicação entre áreas técnicas e de negócio</li>
-								</ul>
-							</div>
-						</article>
-					</div>
-				</section>
-				
-				<!-- Experiências -->
-				<section>
-					<header class="main">
-						<h1>Experiência profissional</h1>
-					</header>
-					<h2 id="content">Vivo | Engenharia e Operações de Redes</h2>
-					<p><strong>Consultor de Tecnologia · Tech Lead (atuação)</strong> | jun/2025 – atual</p>
-					<ul>
-						<li>Modernização do informe de Redes B2B, migrando Access para Python e Vue.js e economizando mais de 5 horas de trabalho por execução.</li>
-						<li>Desenvolvimento do Ressarçômetro, de indicadores GMUD e do Portal GMUD integrado ao OTTO.IA.</li>
-						<li>Automação de informes de RAN Sharing e de alertas no Teams para Day After, rollback e incidência.</li>
-						<li>Referência técnica para quatro profissionais em arquitetura, desenvolvimento e resolução de problemas.</li>
-					</ul>
-					<h2 id="content">Vivo | Experiência do Cliente</h2>
-					<p><strong>Engenharia e análise de dados</strong> | out/2023 – mai/2025</p>
-					<ul>
-						<li>Atuação no Projeto Cortex, com processos ETL de grande porte e integração de múltiplas fontes em ambiente de Data Warehouse.</li>
-						<li>Desenvolvimento de pipelines, KPIs, relatórios em Power BI e análises para o negócio.</li>
-					</ul>
-					<h2 id="content">Vivo | Área Comercial — Canal Parceiros</h2>
-					<p><strong>Analista Sênior · Revenda e Porta a Porta</strong> | mai/2022 – set/2023</p>
-					<ul>
-						<li>Estruturação de processos ETL para dados de pontos de venda e logins de vendedores porta a porta.</li>
-						<li>Criação de KPIs para acompanhamento de vendas, early churn e capilaridade.</li>
-						<li>Implementação de rotinas de log para rastrear e acompanhar a execução dos processos.</li>
-					</ul>
-				</section>
+<section class="s" id="experiencia">
+  <div class="in">
+    <div class="head">
+      <span class="mono">Experiência</span>
+      <h2>Trajetória em uma grande operadora de telecom.</h2>
+    </div>
+    <div class="tl">
+      <article class="job now">
+        <div class="meta"><h3>Engenharia e Operações de Redes</h3><span class="when">jun/2025 – atual</span></div>
+        <p class="role">Consultor de Tecnologia · Tech Lead</p>
+        <ul>
+          <li>Modernização do informe de Redes B2B, migrando Access para Python e Vue.js e economizando mais de 5 horas de trabalho por execução.</li>
+          <li>Desenvolvimento do Ressarçômetro, de indicadores GMUD e do Portal GMUD integrado ao OTTO.IA.</li>
+          <li>Automação de informes de RAN Sharing e de alertas no Teams para Day After, rollback e incidência.</li>
+          <li>Referência técnica para quatro profissionais em arquitetura, desenvolvimento e resolução de problemas.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="meta"><h3>Experiência do Cliente</h3><span class="when">out/2023 – mai/2025</span></div>
+        <p class="role">Engenharia e análise de dados</p>
+        <ul>
+          <li>Atuação no Projeto Cortex, com processos ETL de grande porte e integração de múltiplas fontes em ambiente de Data Warehouse.</li>
+          <li>Desenvolvimento de pipelines, KPIs, relatórios em Power BI e análises para o negócio.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="meta"><h3>Área Comercial · Canal Parceiros</h3><span class="when">mai/2022 – set/2023</span></div>
+        <p class="role">Analista Sênior · Revenda e Porta a Porta</p>
+        <ul>
+          <li>Estruturação de processos ETL para dados de pontos de venda e logins de vendedores porta a porta.</li>
+          <li>Criação de KPIs para acompanhamento de vendas, early churn e capilaridade.</li>
+          <li>Implementação de rotinas de log para rastrear a execução dos processos.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
 
-				
-				<!-- Projetos -->
-				<section>
-					<header class="major">
-						<h1>Projetos em destaque</h1>
-					</header>
-					<div class="posts">
-						<article>
-							<a href="#" class="image"><img src="images/projects/cortex.webp" alt="Projeto de dados para experiência do cliente" /></a>
-							<h3>Projeto Cortex — Dados para experiência do cliente</h3>
-							<p>Processos ETL de grande porte integrando múltiplas fontes de dados em Data Warehouse, com pipelines, indicadores e relatórios para apoiar o negócio.</p>
-							<h4>Tecnologias</h4><ul><li>Python e SQL</li><li>ETL e Data Warehouse</li><li>Power BI e DAX</li></ul>
-						</article>
-						<article>
-							<a href="#" class="image"><img src="images/projects/canal-parceiros.webp" alt="Indicadores comerciais" /></a>
-							<h3>Dados comerciais — Canal Parceiros</h3>
-							<p>Estruturação de dados de pontos de venda e vendedores PAP, com indicadores de vendas, early churn e capilaridade para acompanhamento da operação comercial.</p>
-							<h4>Tecnologias</h4><ul><li>Python e SQL</li><li>ETL</li><li>Power BI</li></ul>
-						</article>
-						<article>
-							<a href="#" class="image"><img src="images/projects/portal-gmud.webp" alt="Portal GMUD" /></a>
-							<h3>Portal GMUD e OTTO.IA</h3>
-							<p>Portal em Vue.js que centraliza aplicações operacionais e integra o OTTO.IA para consultas à Instrução de Trabalho em linguagem natural.</p>
-							<h4>Tecnologias</h4><ul><li>Vue.js e JavaScript</li><li>Python</li><li>IA generativa</li></ul>
-						</article>
-						<article>
-							<a href="#" class="image"><img src="images/projects/ressarcometro.webp" alt="Ressarçômetro" /></a>
-							<h3>Ressarçômetro</h3>
-							<p>Solução para estimativas de ressarcimento em tempo real, combinando inventário da rede fixa e percentis históricos da rede móvel.</p>
-							<h4>Tecnologias</h4><ul><li>Python e Flask</li><li>SQL Server</li><li>ETL</li></ul>
-						</article>
-						<article>
-							<a href="#" class="image"><img src="images/projects/automacao-redes.webp" alt="Automação operacional" /></a>
-							<h3>Automação operacional de redes</h3>
-							<p>Automação de informes de RAN Sharing e alertas no Teams para acompanhamento de Day After, rollback e incidência.</p>
-							<h4>Tecnologias</h4><ul><li>Python</li><li>Windows Task Scheduler</li><li>Integrações e alertas</li></ul>
-						</article>
-					</div>
-				</section>
+<section class="s alt" id="projetos">
+  <div class="in">
+    <div class="head">
+      <span class="mono">Projetos em destaque</span>
+      <h2>Soluções que já rodam na operação.</h2>
+    </div>
+    <div class="proj">
+      <article class="pj wide">
+        <img src="images/projects/portal-gmud.webp" alt="Ilustração do Portal GMUD com assistente de IA" width="1200" height="675" loading="lazy">
+        <div class="b">
+          <span class="mono">Portal · IA generativa</span>
+          <h3>Portal GMUD e OTTO.IA</h3>
+          <p>Portal em Vue.js que centraliza aplicações operacionais e integra o OTTO.IA para consultas à Instrução de Trabalho em linguagem natural.</p>
+          <div class="chips"><span>Vue.js</span><span>JavaScript</span><span>Python</span><span>IA generativa</span></div>
+        </div>
+      </article>
+      <article class="pj">
+        <img src="images/projects/cortex.webp" alt="Ilustração de integração de dados do Projeto Cortex" width="1200" height="675" loading="lazy">
+        <div class="b">
+          <h3>Projeto Cortex · Dados para experiência do cliente</h3>
+          <p>Processos ETL de grande porte integrando múltiplas fontes em Data Warehouse, com pipelines, indicadores e relatórios para o negócio.</p>
+          <div class="chips"><span>Python</span><span>SQL</span><span>ETL</span><span>Data Warehouse</span><span>Power BI</span></div>
+        </div>
+      </article>
+      <article class="pj">
+        <img src="images/projects/ressarcometro.webp" alt="Ilustração do Ressarçômetro" width="1200" height="675" loading="lazy">
+        <div class="b">
+          <h3>Ressarçômetro</h3>
+          <p>Estimativas de ressarcimento em tempo real, combinando inventário da rede fixa e percentis históricos da rede móvel.</p>
+          <div class="chips"><span>Python</span><span>Flask</span><span>SQL Server</span><span>ETL</span></div>
+        </div>
+      </article>
+      <article class="pj">
+        <img src="images/projects/canal-parceiros.webp" alt="Ilustração de indicadores comerciais" width="1200" height="675" loading="lazy">
+        <div class="b">
+          <h3>Dados comerciais · Canal Parceiros</h3>
+          <p>Dados de pontos de venda e vendedores porta a porta, com indicadores de vendas, early churn e capilaridade para a operação comercial.</p>
+          <div class="chips"><span>Python</span><span>SQL</span><span>ETL</span><span>Power BI</span></div>
+        </div>
+      </article>
+      <article class="pj">
+        <img src="images/projects/automacao-redes.webp" alt="Ilustração de automação operacional de redes" width="1200" height="675" loading="lazy">
+        <div class="b">
+          <h3>Automação operacional de redes</h3>
+          <p>Informes de RAN Sharing automatizados e alertas no Teams para acompanhar Day After, rollback e incidência.</p>
+          <div class="chips"><span>Python</span><span>Task Scheduler</span><span>Integrações</span><span>Alertas</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-				<!-- Section -->
-				<section>
-					<header class="major">
-						<h1>Contato</h1>
-					</header>
-					<p>Sinta-se a vontade para entrar em contato.</p>
-					<ul class="contact">
-						<li class="icon solid fa-envelope"><a
-								href="mailto:filipe.frutuoso10@gmail.com">filipe.frutuoso10@gmail.com</a></li>
-						<li class="icon brands fa-linkedin"><a
-								href="https://www.linkedin.com/in/filipe-augusto-frutuoso/">LinkedIn</a> </li>
-					</ul>
-				</section>
+<section class="s" aria-label="FFHub">
+  <div class="in">
+    <div class="ff">
+      <div>
+        <span class="mono">Também fundei</span>
+        <h2>FFHub: tecnologia que transforma negócios.</h2>
+        <p>Levo a mesma abordagem para empresas: estratégia, dados, IA, automação e comunicação digital num só lugar, da estratégia à execução.</p>
+      </div>
+      <div class="cta"><a class="btn" href="https://ffhub.tech" target="_blank" rel="noopener">Conhecer a FFHub →</a></div>
+    </div>
+  </div>
+</section>
 
-			</div>
-			<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+<section class="s alt" id="contato">
+  <div class="in">
+    <div class="head">
+      <span class="mono">Contato</span>
+      <h2>Vamos conversar.</h2>
+      <p>Para oportunidades profissionais, use o e-mail pessoal. Para projetos com a sua empresa, fale com a FFHub.</p>
+    </div>
+    <div class="contact">
+      <a class="ct" href="mailto:filipe.frutuoso10@gmail.com"><small>Oportunidades e carreira</small><strong>filipe.frutuoso10@gmail.com</strong><em>Enviar e-mail →</em></a>
+      <a class="ct" href="mailto:contato@ffhub.tech"><small>Projetos para empresas</small><strong>contato@ffhub.tech</strong><em>Falar com a FFHub →</em></a>
+      <a class="ct" href="https://www.linkedin.com/in/filipe-augusto-frutuoso/" target="_blank" rel="noopener"><small>Rede profissional</small><strong>LinkedIn</strong><em>Ver perfil →</em></a>
+    </div>
+  </div>
+</section>
+</main>
 
+<footer>
+  <div class="in">
+    <span>© 2026 Filipe Augusto Frutuoso</span>
+    <span><a href="https://www.instagram.com/lipefrutuoso/" target="_blank" rel="noopener">Instagram</a> · <a href="https://ffhub.tech" target="_blank" rel="noopener">ffhub.tech</a> · <a href="#inicio">Voltar ao topo ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top'),btn=top.querySelector('.menu');
+  function set(o){top.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+  btn.addEventListener('click',function(){set(!top.classList.contains('open'))});
+  top.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+</script>
 </body>
-
 </html>
-
-
-
